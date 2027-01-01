@@ -1,0 +1,26 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: iOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: iOS
+          path: default
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jayce9182.ai-level-builder-ios
+          path: ${{ steps.build.outputs.build-output }}
